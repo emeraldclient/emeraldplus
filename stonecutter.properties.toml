@@ -1,4 +1,4 @@
-mod.name = "PolyPlus"
+mod.name = "Emerald Plus"
 mod.id = "polyplus"
 mod.version = "2.5.4"
 mod.group = "org.polyfrost"
@@ -19,8 +19,6 @@ deps.errorprone = "2.51.0"
 
 loomx.loom_version = "1.19-SNAPSHOT"
 
-publish.modrinth = "Iw9mZi4a"
-publish.curseforge = "1740831"
 
 ["1.8.9"]
 mod.mc_compat = "1.8.9"

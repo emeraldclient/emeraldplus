@@ -226,7 +226,6 @@ java {
     targetCompatibility = JavaVersion.toVersion(javaVersion)
 
     toolchain {
-        vendor = JvmVendorSpec.ADOPTIUM
         languageVersion = JavaLanguageVersion.of(javaVersion)
     }
 }
@@ -597,7 +596,7 @@ tasks.withType<ProcessResources>().configureEach {
                 "mod_id" to modId,
                 "mod_name" to modName,
                 "mod_version" to modVersion,
-                "mod_description" to "Various expansions for the OneClient 'modpack'",
+                "mod_description" to "Companion mod for Emerald Client",
                 "minor_mc_version" to minecraftPredicate,
                 "oneconfig_version" to oneconfigVersion,
                 "polycompose_version" to polycomposeVersion,

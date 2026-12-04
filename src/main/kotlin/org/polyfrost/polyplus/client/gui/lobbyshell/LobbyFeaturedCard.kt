@@ -86,7 +86,7 @@ private fun VanillaOfferCard(modifier: Modifier, onDismiss: () -> Unit) {
             }
             Text("Switch to the OneClient v1 main menu with Minecraft's own pause screen and startup. To return, press the OneClient logo in the top right of that menu.", color = OneConfigTheme.current.mutedText, style = OneConfigTheme.current.typography.small)
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                TextButton(text = "Keep OneClient", onClick = onDismiss, modifier = Modifier.weight(1f).height(CardActionHeight), style = ControlStyle.Tinted, shape = OneConfigTheme.shape(12.dp), size = ControlSize.Large, fillWidth = true, labelStyle = OfferActionLabel, glass = false)
+                TextButton(text = "Keep Emerald Client", onClick = onDismiss, modifier = Modifier.weight(1f).height(CardActionHeight), style = ControlStyle.Tinted, shape = OneConfigTheme.shape(12.dp), size = ControlSize.Large, fillWidth = true, labelStyle = OfferActionLabel, glass = false)
                 TextButton(text = "Use vanilla Minecraft", onClick = MainMenuReplacement::useVanillaOffer, modifier = Modifier.weight(1f).height(CardActionHeight), style = ControlStyle.Tinted, shape = OneConfigTheme.shape(12.dp), size = ControlSize.Large, fillWidth = true, labelStyle = OfferActionLabel, glass = false)
             }
         }

@@ -20,7 +20,7 @@ import java.util.UUID
 
 object PolyPlusCosmeticsConfig : Config(
     "${PolyPlusConstants.ID}-cosmetics.json",
-    "Cosmetics (OneClient)",
+    "Cosmetics (Emerald Client)",
     Category.OTHER,
 ) {
     @Transient
