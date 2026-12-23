@@ -7,7 +7,6 @@ import org.polyfrost.oneconfig.api.ui.v1.a11y.Motion
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.boundsInRoot
 import net.minecraft.client.Minecraft
-import org.polyfrost.oneconfig.internal.ThemeConfig
 import org.polyfrost.polyplus.client.PolyPlusConfig
 import org.polyfrost.polyplus.client.gui.PolyPlusLobbyScreen
 import org.polyfrost.polyplus.client.gui.lobbyshell.onboardingPending
@@ -23,6 +22,7 @@ import kotlin.math.min
 object StartupOverlay {
     private const val DARK = 0x11171C
     private const val WHITE = 0xFFFFFF
+    private const val EMERALD_ACCENT = 0x53F49A
     private const val LOCKUP_MARK = 28f
     private const val LOCKUP_GAP = 10f
     private const val WORD_ASPECT = 5.3307f
@@ -218,7 +218,7 @@ object StartupOverlay {
             return true
         }
         StartupTextures.load(mc)
-        if (accent == 0) accent = ThemeConfig.accentColor.argb and WHITE
+        if (accent == 0) accent = EMERALD_ACCENT
         state.shown = clamp(max(state.shown, state.shown * 0.88f + (if (finished) 1f else reload) * 0.12f))
         val alpha = min(enter, 1f - leave)
         if (alpha < 1f) canvas.drawScreenBelow(partial)
@@ -273,7 +273,7 @@ object StartupOverlay {
 
     private fun draw(canvas: StartupCanvas, reload: Float, holding: Boolean): Boolean {
         val now = System.nanoTime()
-        if (accent == 0) accent = ThemeConfig.accentColor.argb and WHITE
+        if (accent == 0) accent = EMERALD_ACCENT
         val lobby = ClientPlatform.currentScreen() is PolyPlusLobbyScreen
         val failed = LobbyScene.phase == LobbyScene.Phase.FAILED
         val timedOut = holding && seconds(holdNanos, now) > HOLD_LIMIT_SECONDS

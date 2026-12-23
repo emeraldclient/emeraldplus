@@ -26,8 +26,8 @@ import org.polyfrost.polyplus.client.utils.ClientPlatform
 
 object PolyPlusOneConfigIntegration {
     private const val MODS_PAGE = "oneconfig:mods"
-    private const val BRAND_LOGO = "assets/polyplus/brand/oneclient.svg"
-    private const val BRAND_ICON = "/assets/polyplus/mainmenu/logo.svg"
+    private const val BRAND_LOGO = "assets/polyplus/brand/emerald-wordmark.svg"
+    private const val BRAND_ICON = "assets/polyplus/mainmenu/logo.svg"
     private const val MOD_ICONS = "assets/polyplus/modicons/"
     private const val ONECLIENT_GROUP_ORDER = 150
 
@@ -53,7 +53,7 @@ object PolyPlusOneConfigIntegration {
 
     private val oneClientGroup = PageGroup.create(
         "polyplus:oneclient",
-        PageText.translatable("polyplus.pagegroup.oneclient", "OneClient"),
+        PageText.translatable("polyplus.pagegroup.oneclient", "Emerald Client"),
         ONECLIENT_GROUP_ORDER,
     )
 

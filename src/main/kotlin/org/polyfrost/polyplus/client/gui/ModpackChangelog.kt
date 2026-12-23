@@ -14,7 +14,7 @@ import org.polyfrost.polyplus.libs.ktor.http.isSuccess
 import java.util.concurrent.CompletableFuture
 
 internal object ModpackChangelog : ChangelogSource() {
-    private const val URL = "https://raw.githubusercontent.com/Polyfrost/DataStorageV2/main/data/oneclient/MODPACK_CHANGELOG.md"
+    private const val URL = "https://nureinfach.net/emerald/services/changelog.md"
     private val HEADING = Regex("""^##\s+\[v?(\d+)\.(\d+)\.(\d+)]""", RegexOption.MULTILINE)
 
     private val ORDER = compareBy<Triple<Int, Int, Int>>({ it.first }, { it.second }, { it.third })

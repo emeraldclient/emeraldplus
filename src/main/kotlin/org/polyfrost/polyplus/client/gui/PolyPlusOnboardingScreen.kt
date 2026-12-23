@@ -1806,7 +1806,7 @@ private fun LockupHeader() {
         horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Box(Modifier.onGloballyPositioned { StartupOverlay.cardMark = StartupOverlay.place(it) }) { LobbyIcon("logo", size = 36.dp) }
+        Box(Modifier.onGloballyPositioned { StartupOverlay.cardMark = StartupOverlay.place(it) }) { RasterImage(MAIN_MENU_ASSETS + "emerald.png", Modifier.size(36.dp)) }
         Box(Modifier.onGloballyPositioned { StartupOverlay.cardWord = StartupOverlay.place(it) }) {
             Text("EMERALD CLIENT", style = OneConfigTheme.current.typography.body.copy(fontSize = 28.sp, fontWeight = FontWeight.Bold, letterSpacing = 3.2.sp, fontFamily = Outfit), maxLines = 1, softWrap = false)
         }
@@ -2395,7 +2395,7 @@ private fun TermsPage(
 
     val panelWidth = LocalPanelWidth.current
     if (top > TERMS_CONTENT_TOP) {
-        if (StartupOverlay.enabled()) LockupHeader() else Header("Welcome to", "OneClient")
+        if (StartupOverlay.enabled()) LockupHeader() else Header("Welcome to", "Emerald Client")
     }
     Box(
         Modifier

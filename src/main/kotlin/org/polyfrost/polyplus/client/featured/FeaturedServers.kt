@@ -24,8 +24,9 @@ import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
 object FeaturedServers {
-    private const val PRODUCTION_URL = "https://data-v2.polyfrost.org/oneclient/servers.json"
+    private const val PRODUCTION_URL = "https://nureinfach.net/emerald/services/servers.json"
     private const val DEVELOPMENT_FILE_PROPERTY = "polyplus.featuredServers.file"
+    private fun catalogEnabled() = PrivacyConsent.state() != PrivacyConsent.State.DECLINED
     private const val MAX_CATALOG_BYTES = 1_048_576
 
     private val logger = LogManager.getLogger("PolyPlus/FeaturedServers")
@@ -43,7 +44,7 @@ object FeaturedServers {
     val state: StateFlow<FeaturedServersSnapshot> = _state.asStateFlow()
 
     private val cacheFile: File
-        get() = File(FabricLoader.getInstance().gameDir.toFile(), "polyplus/featured_servers_cache.json")
+        get() = File(FabricLoader.getInstance().gameDir.toFile(), "polyplus/emerald_servers_cache.json")
 
     private val dismissalFile: File
         get() = File(FabricLoader.getInstance().gameDir.toFile(), "polyplus/featured_server_dismissals.json")
@@ -51,13 +52,13 @@ object FeaturedServers {
     @JvmStatic
     fun warmUp() {
         ensureLoaded()
-        if (PrivacyConsent.allowsOnlineServices()) refresh()
+        if (catalogEnabled()) refresh()
     }
 
     @JvmStatic
     fun applyConsent() {
         ensureLoaded()
-        if (!PrivacyConsent.allowsOnlineServices()) {
+        if (!catalogEnabled()) {
             val snapshot = synchronized(lock) {
                 expiryJob?.cancel()
                 commitLocked(
@@ -77,7 +78,7 @@ object FeaturedServers {
     @JvmStatic
     fun refresh(force: Boolean = false) {
         ensureLoaded()
-        if (!PrivacyConsent.allowsOnlineServices()) return
+        if (!catalogEnabled()) return
         val now = System.currentTimeMillis()
         while (true) {
             val previous = lastAttemptMillis.get()
@@ -94,7 +95,7 @@ object FeaturedServers {
                 decoded.warnings.forEach { logger.warn(it) }
                 val fetchedAt = System.currentTimeMillis()
                 val snapshot = synchronized(lock) {
-                    if (!PrivacyConsent.allowsOnlineServices()) return@launch
+                    if (!catalogEnabled()) return@launch
                     commitLocked(
                         decoded.servers,
                         FeaturedServerCachePolicy.expiresAt(fetchedAt),
@@ -226,7 +227,7 @@ object FeaturedServers {
             first
         }
         publish(initial)
-        if (PrivacyConsent.allowsOnlineServices()) restoreCache()
+        if (catalogEnabled()) restoreCache()
     }
 
     private fun restoreCache() {

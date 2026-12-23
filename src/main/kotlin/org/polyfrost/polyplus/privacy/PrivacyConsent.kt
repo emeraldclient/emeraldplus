@@ -55,7 +55,9 @@ object PrivacyConsent {
         return state
     }
 
-    fun needsPrompt(): Boolean = !managedByLauncher && when (state()) {
+    private val upstreamServicesEnabled = java.lang.Boolean.getBoolean("emerald.enablePolyfrostServices")
+
+    fun needsPrompt(): Boolean = upstreamServicesEnabled && !managedByLauncher && when (state()) {
         State.UNSET -> true
         State.ACCEPTED -> termsVersion < latestTermsVersion || privacyVersion < latestPrivacyVersion
         State.DECLINED -> false
@@ -68,7 +70,7 @@ object PrivacyConsent {
     }
 
     @JvmStatic
-    fun allowsOnlineServices(): Boolean = when (state()) {
+    fun allowsOnlineServices(): Boolean = upstreamServicesEnabled && when (state()) {
         State.ACCEPTED -> true
         State.DECLINED -> false
         State.UNSET -> managedByLauncher
